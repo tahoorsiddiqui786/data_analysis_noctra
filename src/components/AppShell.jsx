@@ -2,16 +2,16 @@ import React, { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 
 const NAV_ITEMS = [
-  { to: "/playground", label: "Overview", icon: "◈" },
-  { to: "/datasource", label: "Data Sources", icon: "◌" },
-  { to: "/aggregation", label: "Explore", icon: "⌘" },
-  { to: "/build-visualization", label: "Visual Studio", icon: "◫" },
-  { to: "/ai-builder", label: "AI Analyst", icon: "✦" },
+  { to: "/playground", label: "Overview", icon: "/brand/nav-icons/overview.png" },
+  { to: "/datasource", label: "Data Sources", icon: "/brand/nav-icons/datasources.png" },
+  { to: "/aggregation", label: "Explore", icon: "/brand/nav-icons/explore.png" },
+  { to: "/build-visualization", label: "Visual Studio", icon: "/brand/nav-icons/visualstudio.png" },
+  { to: "/ai-builder", label: "AI Analyst", icon: "/brand/nav-icons/aianalyst.png" },
 ];
 
 const MANAGE_ITEMS = [
-  { to: "/models", label: "Models", icon: "◇" },
-  { to: "/reports", label: "Reports", icon: "▤" },
+  { to: "/models", label: "Models", icon: "/brand/nav-icons/models.png" },
+  { to: "/reports", label: "Reports", icon: "/brand/nav-icons/reports.png" },
 ];
 
 const TITLES = {
@@ -66,13 +66,13 @@ export default function AppShell() {
           <span className="noctra-nav-label">WORKSPACE</span>
           {NAV_ITEMS.map((item) => (
             <NavLink key={item.to} to={item.to} className="noctra-nav-link">
-              <span className="noctra-nav-icon">{item.icon}</span>{item.label}
+              <span className="noctra-nav-icon"><img src={item.icon} alt="" /></span>{item.label}
             </NavLink>
           ))}
           <span className="noctra-nav-label noctra-nav-label-secondary">MANAGE</span>
           {MANAGE_ITEMS.map((item) => (
             <NavLink key={item.to} to={item.to} className="noctra-nav-link">
-              <span className="noctra-nav-icon">{item.icon}</span>{item.label}
+              <span className="noctra-nav-icon"><img src={item.icon} alt="" /></span>{item.label}
             </NavLink>
           ))}
         </nav>
