@@ -17,6 +17,23 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 body.noctra-resizing-x { cursor:col-resize !important; user-select:none !important; }
 body.noctra-resizing-x .noctra-sidebar-resize:after { background:var(--cyan); box-shadow:0 0 10px var(--cyan); }
 @media(max-width:900px){ .noctra-sidebar-resize{ display:none; } }
+/* Manual sidebar collapse (desktop) -- reuses the same label-hiding treatment as the narrow-viewport breakpoint */
+.noctra-app.sidebar-collapsed{grid-template-columns:68px minmax(0,1fr)}
+.noctra-app.sidebar-collapsed .noctra-sidebar{padding:20px 9px}
+.noctra-app.sidebar-collapsed .noctra-brand>span:last-child,.noctra-app.sidebar-collapsed .noctra-workspace-switcher>span:not(.noctra-avatar),.noctra-app.sidebar-collapsed .noctra-workspace-switcher em,.noctra-app.sidebar-collapsed .noctra-nav-label,.noctra-app.sidebar-collapsed .noctra-sidebar-footer>button>span:not(.noctra-avatar),.noctra-app.sidebar-collapsed .noctra-sidebar-footer kbd,.noctra-app.sidebar-collapsed .noctra-profile em{display:none}
+.noctra-app.sidebar-collapsed .noctra-brand{justify-content:center;padding:0}
+.noctra-app.sidebar-collapsed .noctra-workspace-switcher{justify-content:center}
+.noctra-app.sidebar-collapsed .noctra-nav-link{justify-content:center;padding:11px}
+.noctra-app.sidebar-collapsed .noctra-nav-link.active:before{left:-9px}
+.noctra-app.sidebar-collapsed .noctra-sidebar-resize{display:none}
+.noctra-app.sidebar-collapsed .noctra-profile-menu{left:calc(100% + 8px);right:auto;bottom:0;width:230px}
+.noctra-sidebar-toggle{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border:1px solid var(--border);border-radius:9px;background:rgba(255,255,255,.02);color:var(--muted);cursor:pointer;transition:.2s;font-size:13px}
+.noctra-sidebar-toggle:hover{border-color:var(--border-strong);background:rgba(120,104,255,.1);color:var(--text)}
+[data-theme="light"] .noctra-sidebar-toggle{background:#f4f7fc}
+@media(max-width:900px){ .noctra-sidebar-toggle{ display:none; } }
+.noctra-brand-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.noctra-app.sidebar-collapsed .noctra-brand-row{flex-direction:column;gap:10px}
+.noctra-app.sidebar-collapsed .noctra-sidebar-toggle{margin:0 auto}
 .noctra-brand { display:flex; align-items:center; gap:10px; padding:0 10px; color:var(--text); text-decoration:none; font:700 19px/1 'Space Grotesk',sans-serif; letter-spacing:.14em; }
 .noctra-brand-mark { width:24px; height:24px; position:relative; display:flex; align-items:center; justify-content:center; }
 .noctra-brand-mark:before { content:""; width:21px; height:21px; border:1px solid var(--cyan); border-radius:50%; position:absolute; opacity:.7; animation:spin 9s linear infinite; }
@@ -48,7 +65,9 @@ body.noctra-resizing-x .noctra-sidebar-resize:after { background:var(--cyan); bo
 /* Inputs */
 [data-theme="dark"] .noctra-page input,[data-theme="dark"] .noctra-page select,[data-theme="dark"] .noctra-page textarea{background:#0d1120 !important;color:var(--text) !important;border-color:var(--border) !important}
 /* Primary blue button -> gradient */
-[data-theme="dark"] .noctra-page button[style*="rgb(22, 119, 255)"]{background:linear-gradient(120deg,var(--indigo),var(--violet),var(--cyan)) !important;border-color:transparent !important;color:#fff !important;box-shadow:0 8px 22px rgba(120,104,255,.23)}
+[data-theme="dark"] .noctra-page button[style*="background: rgb(22, 119, 255)"]{background:linear-gradient(120deg,var(--indigo),var(--violet),var(--cyan)) !important;border-color:transparent !important;color:#fff !important;box-shadow:0 8px 22px rgba(120,104,255,.23)}
+/* "Active/selected" state tiles use a light-blue background + blue border (not the solid primary-blue background) -- give them the same subtle indigo treatment as the light-blue-background rule below, and stop the (unrelated) blue border from also being restyled */
+[data-theme="dark"] .noctra-page button[style*="border: 1px solid rgb(22, 119, 255)"]{border-color:var(--border-strong) !important;box-shadow:0 0 0 1px rgba(120,104,255,.35) inset}
 /* Button micro-interaction (both themes) */
 .noctra-page button{transition:transform .2s ease,box-shadow .2s ease,background .2s ease}.noctra-page button:hover{transform:translateY(-1px)}
 [data-theme="dark"] .noctra-page button:hover{box-shadow:0 8px 22px rgba(0,0,0,.22)}

@@ -42,6 +42,7 @@ export default function AppShell() {
     const saved = Number(localStorage.getItem("noctra-sidebar-w"));
     return saved ? clampSidebarW(saved) : SIDEBAR_DEFAULT_W;
   });
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(() => localStorage.getItem("noctra-sidebar-collapsed") === "1");
   const resizing = useRef(false);
 
   const toggleTheme = () => {
@@ -51,11 +52,23 @@ export default function AppShell() {
     localStorage.setItem("noctra-theme", next);
   };
 
+  const toggleSidebar = () => {
+    setSidebarCollapsed((prev) => {
+      const next = !prev;
+      localStorage.setItem("noctra-sidebar-collapsed", next ? "1" : "0");
+      return next;
+    });
+  };
+
   useEffect(() => {
     const onKeyDown = (event) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
         setCommandOpen((current) => !current);
+      }
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "b") {
+        event.preventDefault();
+        toggleSidebar();
       }
       if (event.key === "Escape") { setCommandOpen(false); setProfileOpen(false); }
     };
@@ -112,18 +125,31 @@ export default function AppShell() {
   const signOut = () => { setProfileOpen(false); navigate("/login"); };
 
   return (
-    <div className="noctra-app" style={{ "--sidebar-w": `${sidebarWidth}px` }}>
+    <div className={`noctra-app${sidebarCollapsed ? " sidebar-collapsed" : ""}`} style={{ "--sidebar-w": `${sidebarWidth}px` }}>
       <aside className="noctra-sidebar">
-        <div
-          className="noctra-sidebar-resize"
-          onMouseDown={startSidebarResize}
-          onDoubleClick={resetSidebarWidth}
-          title={`Drag to resize (${SIDEBAR_MIN_W}–${SIDEBAR_MAX_W}px) · double-click to reset`}
-        />
-        <NavLink to="/playground" className="noctra-brand" aria-label="NOCTRA overview">
-          <span className="noctra-brand-mark"><img src="/brand/noctra-icon.png" alt="NOCTRA logo" /></span>
-          <span>NOCTRA</span>
-        </NavLink>
+        {!sidebarCollapsed && (
+          <div
+            className="noctra-sidebar-resize"
+            onMouseDown={startSidebarResize}
+            onDoubleClick={resetSidebarWidth}
+            title={`Drag to resize (${SIDEBAR_MIN_W}–${SIDEBAR_MAX_W}px) · double-click to reset`}
+          />
+        )}
+        <div className="noctra-brand-row">
+          <NavLink to="/playground" className="noctra-brand" aria-label="NOCTRA overview">
+            <span className="noctra-brand-mark"><img src="/brand/noctra-icon.png" alt="NOCTRA logo" /></span>
+            <span>NOCTRA</span>
+          </NavLink>
+          <button
+            type="button"
+            className="noctra-sidebar-toggle"
+            onClick={toggleSidebar}
+            aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+            title={`${sidebarCollapsed ? "Expand" : "Collapse"} sidebar (⌘B)`}
+          >
+            {sidebarCollapsed ? "»" : "«"}
+          </button>
+        </div>
 
         <button className="noctra-workspace-switcher" type="button">
           <span className="noctra-avatar">A</span>
