@@ -9,6 +9,7 @@ import BuildVisualizationPage from "./pages/BuildVisualizationPage";
 import AIBuilderPage from "./pages/AIBuilderPage";
 import ModelsPage from "./pages/ModelsPage";
 import ReportsPage from "./pages/ReportsPage";
+import SettingsPage from "./pages/SettingsPage";
 
 export default function App() {
   return (
@@ -23,6 +24,7 @@ export default function App() {
         <Route path="/ai-builder" element={<AIBuilderPage />} />
         <Route path="/models" element={<ModelsPage />} />
         <Route path="/reports" element={<ReportsPage />} />
+        <Route path="/settings" element={<SettingsPage />} />
       </Route>
     </Routes>
   );

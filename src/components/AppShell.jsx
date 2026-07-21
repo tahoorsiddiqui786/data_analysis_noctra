@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { NavLink, Outlet, useLocation } from "react-router-dom";
+import React, { useEffect, useRef, useState } from "react";
+import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 
 const NAV_ITEMS = [
   { to: "/playground", label: "Overview", icon: "/brand/nav-icons/overview.png" },
@@ -12,6 +12,7 @@ const NAV_ITEMS = [
 const MANAGE_ITEMS = [
   { to: "/models", label: "Models", icon: "/brand/nav-icons/models.png" },
   { to: "/reports", label: "Reports", icon: "/brand/nav-icons/reports.png" },
+  { to: "/settings", label: "Settings", icon: "/brand/nav-icons/settings.png" },
 ];
 
 const TITLES = {
@@ -22,11 +23,15 @@ const TITLES = {
   "/ai-builder": "AI Analyst",
   "/models": "Models",
   "/reports": "Reports",
+  "/settings": "Settings",
 };
 
 export default function AppShell() {
   const location = useLocation();
+  const navigate = useNavigate();
   const [commandOpen, setCommandOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const profileRef = useRef(null);
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || "dark");
 
   const toggleTheme = () => {
@@ -42,11 +47,25 @@ export default function AppShell() {
         event.preventDefault();
         setCommandOpen((current) => !current);
       }
-      if (event.key === "Escape") setCommandOpen(false);
+      if (event.key === "Escape") { setCommandOpen(false); setProfileOpen(false); }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
+
+  useEffect(() => {
+    if (!profileOpen) return;
+    const onClick = (event) => {
+      if (profileRef.current && !profileRef.current.contains(event.target)) setProfileOpen(false);
+    };
+    document.addEventListener("mousedown", onClick);
+    return () => document.removeEventListener("mousedown", onClick);
+  }, [profileOpen]);
+
+  useEffect(() => { setProfileOpen(false); }, [location.pathname]);
+
+  const goSettings = () => { setProfileOpen(false); navigate("/settings"); };
+  const signOut = () => { setProfileOpen(false); navigate("/login"); };
 
   return (
     <div className="noctra-app">
@@ -81,7 +100,29 @@ export default function AppShell() {
           <button className="noctra-command-button" type="button" onClick={() => setCommandOpen(true)}>
             <span>⌘ Command</span><kbd>⌘ K</kbd>
           </button>
-          <button className="noctra-profile" type="button"><span className="noctra-avatar noctra-avatar-small">AS</span><span>Admin Singh</span><em>•••</em></button>
+          <div className="noctra-profile-wrap" ref={profileRef}>
+            <button className="noctra-profile" type="button" onClick={() => setProfileOpen((v) => !v)} aria-expanded={profileOpen} aria-haspopup="true">
+              <span className="noctra-avatar noctra-avatar-small">AS</span><span>Admin Singh</span><em>•••</em>
+            </button>
+            {profileOpen && (
+              <div className="noctra-profile-menu" role="menu">
+                <div className="noctra-profile-menu-head">
+                  <span className="noctra-avatar noctra-avatar-small">AS</span>
+                  <div><b>Admin Singh</b><small>admin@atlasstudio.io</small></div>
+                </div>
+                <div className="noctra-profile-menu-items">
+                  <button role="menuitem" onClick={goSettings}><i>◍</i>View profile</button>
+                  <button role="menuitem" onClick={goSettings}><i><img src="/brand/nav-icons/settings.png" alt="" /></i>Settings</button>
+                  <button role="menuitem" onClick={toggleTheme}><i>{theme === "dark" ? "☀" : "☾"}</i>{theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}</button>
+                  <button role="menuitem" onClick={() => setCommandOpen(true)}><i>⌘</i>Command palette<kbd>⌘K</kbd></button>
+                  <button role="menuitem"><i>?</i>Help &amp; docs</button>
+                </div>
+                <div className="noctra-profile-menu-foot">
+                  <button role="menuitem" className="noctra-profile-signout" onClick={signOut}><i>⏻</i>Sign out</button>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </aside>
 

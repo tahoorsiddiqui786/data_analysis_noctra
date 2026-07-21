@@ -268,3 +268,119 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 [data-theme="light"] .recharts-cartesian-grid line{stroke:rgba(16,24,40,.08)}
 [data-theme="light"] .rc-tip{background:#fff;border-color:rgba(120,104,255,.3);box-shadow:0 14px 40px rgba(16,24,40,.16)}[data-theme="light"] .rc-tip-row{color:#3a4260}[data-theme="light"] .rc-tip-row b{color:#141a2b}
 [data-theme="light"] .noctra-chart-stage:before{background-image:linear-gradient(rgba(16,24,40,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(16,24,40,.03) 1px,transparent 1px)}
+
+/* ============================================================
+   PROFILE DROPDOWN
+   ============================================================ */
+.noctra-profile-wrap{position:relative}
+.noctra-profile-menu{position:absolute;left:0;right:0;bottom:calc(100% + 8px);border:1px solid var(--border-strong);border-radius:13px;background:#141a30;backdrop-filter:blur(22px);box-shadow:0 20px 50px rgba(0,0,0,.5);overflow:hidden;z-index:50;animation:modalIn .2s both}
+.noctra-profile-menu-head{display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid var(--border)}
+.noctra-profile-menu-head b{display:block;font-size:12px;color:#eaeefb}.noctra-profile-menu-head small{display:block;color:#7d88a9;font-size:10px;margin-top:2px}
+.noctra-profile-menu-items{padding:6px;display:grid;gap:2px}
+.noctra-profile-menu-items button,.noctra-profile-menu-foot button{width:100%;display:flex;align-items:center;gap:9px;border:0;background:transparent;border-radius:8px;padding:9px 8px;color:#c9d0e9;font-size:12px;cursor:pointer;text-align:left;transition:background .15s}
+.noctra-profile-menu-items button:hover{background:rgba(120,104,255,.14);color:#fff}
+.noctra-profile-menu-items button i{font-style:normal;width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;color:var(--violet);font-size:13px;flex:0 0 16px}
+.noctra-profile-menu-items button i img{width:16px;height:16px;object-fit:contain}
+.noctra-profile-menu-items button kbd{margin-left:auto;border:1px solid var(--border);border-radius:5px;padding:2px 5px;font:10px 'DM Mono';color:var(--quiet)}
+.noctra-profile-menu-foot{padding:6px;border-top:1px solid var(--border)}
+.noctra-profile-signout{color:var(--coral) !important}.noctra-profile-signout:hover{background:rgba(255,122,144,.12) !important;color:#ffb3c0 !important}
+[data-theme="light"] .noctra-profile-menu{background:#fff;border-color:rgba(120,104,255,.28);box-shadow:0 20px 50px rgba(16,24,40,.18)}
+[data-theme="light"] .noctra-profile-menu-head b{color:#141a2b}
+[data-theme="light"] .noctra-profile-menu-items button{color:#3a4260}
+
+/* ============================================================
+   SETTINGS PAGE
+   ============================================================ */
+.noctra-settings{max-width:1280px;margin:auto}
+.noctra-settings-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.noctra-settings-head h1{margin:11px 0 6px;font:600 clamp(27px,2.6vw,34px)/1.08 'Space Grotesk';letter-spacing:-.055em}
+.noctra-settings-head p{margin:0;max-width:480px;color:#8e99ba;font-size:13px}
+.noctra-settings-saved{animation:fadeUpS .3s both}
+@keyframes fadeUpS{from{opacity:0;transform:translateY(-6px)}}
+.noctra-settings-body{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;margin-top:22px;align-items:start}
+.noctra-settings-tabs{display:grid;gap:2px;position:sticky;top:88px;border:1px solid var(--border);border-radius:14px;background:rgba(18,23,42,.6);padding:6px}
+.noctra-settings-tab{display:flex;align-items:center;gap:10px;border:0;background:transparent;border-radius:9px;padding:10px 11px;color:#9ba5c5;font-size:12.5px;font-weight:500;cursor:pointer;text-align:left;transition:.2s}
+.noctra-settings-tab i{font-style:normal;width:16px;text-align:center;color:var(--violet);font-size:13px}
+.noctra-settings-tab:hover{background:rgba(255,255,255,.05);color:#fff}
+.noctra-settings-tab.active{background:linear-gradient(90deg,rgba(120,104,255,.2),rgba(120,104,255,.03));color:#fff}
+.noctra-settings-tab.danger{color:var(--coral)}.noctra-settings-tab.danger i{color:var(--coral)}.noctra-settings-tab.danger:hover{background:rgba(255,122,144,.1)}.noctra-settings-tab.danger.active{background:rgba(255,122,144,.14)}
+.noctra-settings-panel{min-height:520px}
+.noctra-settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.noctra-settings-input{height:42px;border:1px solid var(--border);border-radius:10px;background:#0d1120;color:var(--text);padding:0 12px;font-size:13px;width:100%;outline:none;transition:border .2s,box-shadow .2s}
+.noctra-settings-input:focus{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(120,104,255,.16)}
+select.noctra-settings-input{cursor:pointer}
+.noctra-settings-actions{margin-top:22px;display:flex;gap:9px}
+.noctra-settings-subhead{display:flex;justify-content:space-between;align-items:center;margin-top:26px}
+.noctra-settings-subhead h3{font:600 14px 'Space Grotesk';letter-spacing:-.02em}
+.noctra-settings-hint{color:#8b96b6;font-size:12px;margin:8px 0 12px}
+.noctra-settings-profile-head{display:flex;align-items:center;gap:16px;margin-top:16px}
+.noctra-settings-avatar{width:56px;height:56px;border-radius:16px;font-size:18px}
+.noctra-settings-profile-head small{display:block;margin-top:6px;color:#7d88a9;font-size:10.5px}
+
+.noctra-settings-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 2px;border-bottom:1px solid var(--border-soft, rgba(255,255,255,.05))}
+.noctra-settings-row b{display:block;font-size:12.5px;color:#e4e8f7}.noctra-settings-row small{display:block;color:#8792b1;font-size:10.5px;margin-top:3px;max-width:420px}
+
+/* Toggle switch */
+.noctra-toggle{display:inline-flex;align-items:center;gap:9px;cursor:pointer}
+.noctra-toggle input{display:none}
+.noctra-toggle-track{width:38px;height:22px;border-radius:20px;background:rgba(255,255,255,.1);border:1px solid var(--border);position:relative;transition:background .2s,border-color .2s}
+.noctra-toggle-thumb{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#8792b1;transition:transform .22s cubic-bezier(.22,1,.36,1),background .2s}
+.noctra-toggle input:checked + .noctra-toggle-track{background:linear-gradient(120deg,var(--indigo),var(--cyan));border-color:transparent}
+.noctra-toggle input:checked + .noctra-toggle-track .noctra-toggle-thumb{transform:translateX(16px);background:#fff;box-shadow:0 0 8px rgba(120,104,255,.6)}
+.noctra-toggle-label{font-size:12px;color:#c3cae4}
+
+.noctra-theme-swatches{display:flex;gap:10px}
+.noctra-swatch{border:1px solid var(--border);border-radius:10px;padding:8px;background:transparent;cursor:pointer;display:grid;gap:6px;justify-items:center;color:#8b96b6;font-size:10px;transition:.2s}
+.noctra-swatch span{width:44px;height:28px;border-radius:6px;display:block}
+.noctra-swatch.dark span{background:linear-gradient(160deg,#12172a,#090b12)}
+.noctra-swatch.light span{background:linear-gradient(160deg,#fff,#eef1f8)}
+.noctra-swatch.active{border-color:var(--border-strong);background:rgba(120,104,255,.08);color:#e4e8f7}
+.noctra-accent-dots{display:flex;gap:7px}.noctra-accent-dots i{width:20px;height:20px;border-radius:50%;box-shadow:0 0 10px currentColor}
+
+.noctra-member-list,.noctra-session-list,.noctra-integration-list,.noctra-invoice-list{display:grid;gap:9px;margin-top:14px}
+.noctra-member-row{display:grid;grid-template-columns:36px 1fr 130px 32px;align-items:center;gap:12px;padding:10px;border:1px solid var(--border);border-radius:11px;background:rgba(255,255,255,.02)}
+.noctra-member-avatar{width:34px;height:34px;font-size:11px}
+.noctra-member-row b{display:block;font-size:12px;color:#e4e8f7}.noctra-member-row small{display:block;color:#8792b1;font-size:10.5px}
+.noctra-member-role{height:34px !important;font-size:11px !important}
+
+.noctra-session-row{display:flex;align-items:center;gap:12px;padding:11px;border:1px solid var(--border);border-radius:11px;background:rgba(255,255,255,.02)}
+.q-dot-lg{width:9px;height:9px;border-radius:50%;background:#5b657f;flex:0 0 9px}.q-dot-lg.on{background:var(--mint);box-shadow:0 0 10px var(--mint)}
+.noctra-session-row b{display:block;font-size:12px;color:#e4e8f7}.noctra-session-row small{display:block;color:#8792b1;font-size:10.5px}
+.noctra-session-revoke{margin-left:auto;color:var(--coral) !important}
+
+.noctra-api-key-row{display:flex;align-items:center;gap:9px;margin-top:14px;padding:12px;border:1px solid var(--border);border-radius:11px;background:#0d1120}
+.noctra-api-key{flex:1;font:12px 'DM Mono';color:#a7b0d0;letter-spacing:.03em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.noctra-integration-row{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--border);border-radius:11px;background:rgba(255,255,255,.02);border-left:2px solid var(--ic)}
+.noctra-integration-row.mint{--ic:var(--mint)}.noctra-integration-row.cyan{--ic:var(--cyan)}.noctra-integration-row.violet{--ic:var(--violet)}.noctra-integration-row.gold{--ic:#ffc96b}
+.noctra-integration-dot{width:9px;height:9px;border-radius:50%;background:var(--ic);box-shadow:0 0 9px var(--ic)}
+.noctra-integration-row b{display:block;font-size:12px;color:#e4e8f7}.noctra-integration-row small{display:block;color:#8792b1;font-size:10.5px}
+.noctra-integration-connect{margin-left:auto;padding:0 13px;height:32px}
+
+.noctra-plan-card{display:flex;justify-content:space-between;align-items:center;padding:20px;border:1px solid rgba(120,104,255,.28);border-radius:14px;background:linear-gradient(110deg,rgba(120,104,255,.12),rgba(77,232,255,.04));margin-top:16px}
+.noctra-plan-card h3{margin:6px 0 4px;font:600 22px 'Space Grotesk';letter-spacing:-.03em}
+.noctra-plan-card small{color:#8b96b6;font-size:11px}
+.noctra-usage-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
+.noctra-usage-item span{font-size:11px;color:#8b96b6}
+.noctra-usage-bar{height:7px;border-radius:6px;background:rgba(255,255,255,.07);margin:8px 0 6px;overflow:hidden}
+.noctra-usage-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--indigo),var(--cyan))}
+.noctra-usage-item small{font:10.5px 'DM Mono';color:#7d88a9}
+.noctra-invoice-row{display:grid;grid-template-columns:1fr auto auto 32px;align-items:center;gap:14px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,.02);font-size:12px;color:#c3cae4}
+
+.noctra-danger-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:15px;border:1px solid var(--border);border-radius:12px;margin-top:12px}
+.noctra-danger-row b{display:block;font-size:12.5px;color:#e4e8f7}.noctra-danger-row small{display:block;color:#8792b1;font-size:10.5px;margin-top:3px}
+.noctra-danger-row.critical{border-color:rgba(255,122,144,.35);background:rgba(255,122,144,.05);flex-direction:column;align-items:stretch}
+.noctra-danger-row.critical>div:first-child{margin-bottom:12px}
+.noctra-danger-confirm{display:flex;gap:9px}
+.noctra-danger-confirm .noctra-settings-input{max-width:260px}
+.noctra-danger-cta{border:1px solid rgba(255,122,144,.5);background:rgba(255,122,144,.14);color:#ffb3c0;border-radius:10px;padding:0 16px;height:42px;font-weight:600;font-size:12.5px;cursor:pointer;transition:.2s}
+.noctra-danger-cta:hover:not(:disabled){background:rgba(255,122,144,.24)}
+.noctra-danger-cta:disabled{opacity:.4;cursor:not-allowed}
+
+@media(max-width:900px){.noctra-settings-body{grid-template-columns:1fr}.noctra-settings-tabs{position:static;display:flex;overflow-x:auto;gap:4px}.noctra-settings-grid,.noctra-usage-grid{grid-template-columns:1fr}}
+
+[data-theme="light"] .noctra-settings-tabs{background:#fff}
+[data-theme="light"] .noctra-settings-tab{color:#4d5670}
+[data-theme="light"] .noctra-settings-input{background:#f4f7fc;color:#141a2b}
+[data-theme="light"] .noctra-settings-row b,[data-theme="light"] .noctra-member-row b,[data-theme="light"] .noctra-session-row b,[data-theme="light"] .noctra-integration-row b,[data-theme="light"] .noctra-danger-row b,[data-theme="light"] .noctra-settings-subhead h3,[data-theme="light"] .noctra-plan-card h3{color:#232b45}
+[data-theme="light"] .noctra-member-row,[data-theme="light"] .noctra-session-row,[data-theme="light"] .noctra-integration-row,[data-theme="light"] .noctra-invoice-row,[data-theme="light"] .noctra-api-key-row{background:#f8fafc}
+[data-theme="light"] .noctra-plan-card{background:linear-gradient(110deg,rgba(120,104,255,.08),rgba(77,232,255,.04))}
