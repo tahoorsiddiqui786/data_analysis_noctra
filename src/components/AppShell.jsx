@@ -52,7 +52,7 @@ export default function AppShell() {
     <div className="noctra-app">
       <aside className="noctra-sidebar">
         <NavLink to="/playground" className="noctra-brand" aria-label="NOCTRA overview">
-          <span className="noctra-brand-mark"><i /><i /><i /></span>
+          <span className="noctra-brand-mark"><img src="/brand/noctra-icon.png" alt="NOCTRA logo" /></span>
           <span>NOCTRA</span>
         </NavLink>
 

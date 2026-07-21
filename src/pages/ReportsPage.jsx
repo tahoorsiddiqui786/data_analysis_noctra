@@ -157,7 +157,7 @@ export default function ReportsPage() {
       <div className="noctra-present">
         <div className="noctra-present-orb one" /><div className="noctra-present-orb two" />
         <header className="noctra-present-bar">
-          <div className="noctra-login-brand"><span className="noctra-brand-mark"><i /><i /><i /></span>NOCTRA</div>
+          <div className="noctra-login-brand"><span className="noctra-brand-mark"><img src="/brand/noctra-icon.png" alt="NOCTRA logo" /></span>NOCTRA</div>
           <span className="noctra-present-count">{slide + 1} / {slides.length}</span>
           <button className="noctra-ghost-cta" onClick={() => setPresent(false)}>Exit ✕</button>
         </header>

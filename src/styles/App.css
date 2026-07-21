@@ -196,6 +196,16 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 /* ============================================================
    THEME TOGGLE + LIGHT MODE
    ============================================================ */
+/* Generated logo mark (replaces the CSS constellation) */
+.noctra-brand-mark{overflow:hidden;border-radius:6px}
+.noctra-brand-mark::before{display:none !important}
+.noctra-brand-mark img{position:absolute;width:174%;height:174%;left:50%;top:50%;transform:translate(-50%,-50%);object-fit:contain;mix-blend-mode:screen}
+[data-theme="light"] .noctra-brand-mark{background:#0a0e1a}
+[data-theme="light"] .noctra-brand-mark img{mix-blend-mode:normal}
+/* the login art keeps its dark backdrop, so screen-blend stays correct there in both themes */
+[data-theme="light"] .noctra-login .noctra-brand-mark{background:none}
+[data-theme="light"] .noctra-login .noctra-brand-mark img{mix-blend-mode:screen}
+
 .noctra-theme-toggle{border:1px solid var(--border) !important;border-radius:9px;width:32px;height:32px;display:grid;place-items:center;background:rgba(255,255,255,.03);color:#c4cbe6 !important;font-size:15px !important;cursor:pointer;transition:.22s}
 .noctra-theme-toggle:hover{border-color:var(--border-strong) !important;background:rgba(120,104,255,.1);transform:translateY(-1px)}
 
