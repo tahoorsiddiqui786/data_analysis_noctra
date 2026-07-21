@@ -7,9 +7,16 @@ button, input, select, textarea { font:inherit; }
 button { color:inherit; }
 button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:2px solid var(--cyan) !important; outline-offset:2px; }
 
-.noctra-app { min-height:100vh; display:grid; grid-template-columns:236px minmax(0,1fr); background:radial-gradient(900px 520px at 75% -10%,rgba(120,104,255,.17),transparent 62%),radial-gradient(680px 460px at 35% 100%,rgba(77,232,255,.08),transparent 60%),var(--bg); position:relative; overflow:hidden; }
+.noctra-app { --sidebar-w:236px; min-height:100vh; display:grid; grid-template-columns:var(--sidebar-w) minmax(0,1fr); background:radial-gradient(900px 520px at 75% -10%,rgba(120,104,255,.17),transparent 62%),radial-gradient(680px 460px at 35% 100%,rgba(77,232,255,.08),transparent 60%),var(--bg); position:relative; overflow:hidden; }
 .noctra-app:before { content:""; pointer-events:none; position:fixed; inset:0; opacity:.24; background-image:radial-gradient(rgba(255,255,255,.28) .6px,transparent .6px); background-size:5px 5px; mask-image:linear-gradient(to bottom,black,transparent 70%); }
 .noctra-sidebar { background:linear-gradient(180deg,rgba(13,16,32,.98),rgba(10,13,26,.92)); border-right:1px solid var(--border); position:relative; z-index:1; min-height:100vh; padding:25px 14px 14px; display:flex; flex-direction:column; backdrop-filter:blur(24px); }
+@media(min-width:901px){ .noctra-sidebar{ min-width:200px; max-width:340px; } }
+.noctra-sidebar-resize { position:absolute; top:0; right:-4px; width:8px; height:100%; cursor:col-resize; z-index:2; }
+.noctra-sidebar-resize:after { content:""; position:absolute; top:0; right:3px; width:2px; height:100%; background:transparent; transition:background .18s; }
+.noctra-sidebar-resize:hover:after { background:var(--cyan); box-shadow:0 0 10px var(--cyan); }
+body.noctra-resizing-x { cursor:col-resize !important; user-select:none !important; }
+body.noctra-resizing-x .noctra-sidebar-resize:after { background:var(--cyan); box-shadow:0 0 10px var(--cyan); }
+@media(max-width:900px){ .noctra-sidebar-resize{ display:none; } }
 .noctra-brand { display:flex; align-items:center; gap:10px; padding:0 10px; color:var(--text); text-decoration:none; font:700 19px/1 'Space Grotesk',sans-serif; letter-spacing:.14em; }
 .noctra-brand-mark { width:24px; height:24px; position:relative; display:flex; align-items:center; justify-content:center; }
 .noctra-brand-mark:before { content:""; width:21px; height:21px; border:1px solid var(--cyan); border-radius:50%; position:absolute; opacity:.7; animation:spin 9s linear infinite; }

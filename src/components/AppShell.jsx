@@ -26,6 +26,11 @@ const TITLES = {
   "/settings": "Settings",
 };
 
+const SIDEBAR_DEFAULT_W = 236;
+const SIDEBAR_MIN_W = 200;
+const SIDEBAR_MAX_W = 340;
+const clampSidebarW = (w) => Math.min(SIDEBAR_MAX_W, Math.max(SIDEBAR_MIN_W, w));
+
 export default function AppShell() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -33,6 +38,11 @@ export default function AppShell() {
   const [profileOpen, setProfileOpen] = useState(false);
   const profileRef = useRef(null);
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || "dark");
+  const [sidebarWidth, setSidebarWidth] = useState(() => {
+    const saved = Number(localStorage.getItem("noctra-sidebar-w"));
+    return saved ? clampSidebarW(saved) : SIDEBAR_DEFAULT_W;
+  });
+  const resizing = useRef(false);
 
   const toggleTheme = () => {
     const next = theme === "dark" ? "light" : "dark";
@@ -64,12 +74,52 @@ export default function AppShell() {
 
   useEffect(() => { setProfileOpen(false); }, [location.pathname]);
 
+  const startSidebarResize = (event) => {
+    event.preventDefault();
+    resizing.current = true;
+    document.body.classList.add("noctra-resizing-x");
+  };
+
+  useEffect(() => {
+    const onMove = (event) => {
+      if (!resizing.current) return;
+      setSidebarWidth(clampSidebarW(event.clientX));
+    };
+    const onUp = () => {
+      if (!resizing.current) return;
+      resizing.current = false;
+      document.body.classList.remove("noctra-resizing-x");
+      setSidebarWidth((w) => {
+        localStorage.setItem("noctra-sidebar-w", String(w));
+        return w;
+      });
+    };
+    window.addEventListener("mousemove", onMove);
+    window.addEventListener("mouseup", onUp);
+    return () => {
+      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("mouseup", onUp);
+    };
+  }, []);
+
+  const resetSidebarWidth = (event) => {
+    event.preventDefault();
+    setSidebarWidth(SIDEBAR_DEFAULT_W);
+    localStorage.setItem("noctra-sidebar-w", String(SIDEBAR_DEFAULT_W));
+  };
+
   const goSettings = () => { setProfileOpen(false); navigate("/settings"); };
   const signOut = () => { setProfileOpen(false); navigate("/login"); };
 
   return (
-    <div className="noctra-app">
+    <div className="noctra-app" style={{ "--sidebar-w": `${sidebarWidth}px` }}>
       <aside className="noctra-sidebar">
+        <div
+          className="noctra-sidebar-resize"
+          onMouseDown={startSidebarResize}
+          onDoubleClick={resetSidebarWidth}
+          title={`Drag to resize (${SIDEBAR_MIN_W}–${SIDEBAR_MAX_W}px) · double-click to reset`}
+        />
         <NavLink to="/playground" className="noctra-brand" aria-label="NOCTRA overview">
           <span className="noctra-brand-mark"><img src="/brand/noctra-icon.png" alt="NOCTRA logo" /></span>
           <span>NOCTRA</span>
