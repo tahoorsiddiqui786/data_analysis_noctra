@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { createPortal } from "react-dom";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
   ResponsiveContainer, AreaChart, Area, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip,
@@ -153,7 +154,7 @@ export default function ReportsPage() {
   ];
 
   if (present) {
-    return (
+    return createPortal(
       <div className="noctra-present">
         <div className="noctra-present-orb one" /><div className="noctra-present-orb two" />
         <header className="noctra-present-bar">
@@ -171,7 +172,8 @@ export default function ReportsPage() {
           <div className="noctra-present-dots">{slides.map((_, i) => <i key={i} className={i === slide ? "on" : ""} onClick={() => setSlide(i)} />)}</div>
           <button className="noctra-primary-cta" disabled={slide === slides.length - 1} onClick={() => setSlide((s) => s + 1)}>Next →</button>
         </footer>
-      </div>
+      </div>,
+      document.body
     );
   }
 
